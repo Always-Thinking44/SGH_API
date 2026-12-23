@@ -10,18 +10,18 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Permisso
+ * Class Permissao
  * 
  * @property int $id
  * @property string $recurso
  * @property string $accao
  * @property string|null $descricao
  * 
- * @property Collection|Perfi[] $perfis
+ * @property Collection|Perfil[] $perfis
  *
  * @package App\Models
  */
-class Permisso extends Model
+class Permissao extends Model
 {
 	protected $table = 'permissoes';
 	public $timestamps = false;
@@ -34,7 +34,7 @@ class Permisso extends Model
 
 	public function perfis()
 	{
-		return $this->belongsToMany(Perfi::class, 'perfilpermissoes', 'idPermissao', 'idPerfil')
+		return $this->belongsToMany(Perfil::class, 'perfilpermissoes', 'idPermissao', 'idPerfil')
 					->withPivot('id');
 	}
 }

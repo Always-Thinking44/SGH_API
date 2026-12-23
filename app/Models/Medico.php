@@ -16,16 +16,16 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $idColaborador
  * @property string $numeroOrdemMedicos
  * 
- * @property Colaboradore $colaboradore
+ * @property Colaborador $colaborador
  * @property Collection|Cirurgia[] $cirurgias
  * @property Collection|Consulta[] $consultas
  * @property Collection|Diagnostico[] $diagnosticos
  * @property Collection|Exame[] $exames
- * @property Collection|Horariosatendimento[] $horariosatendimentos
+ * @property Collection|HorarioAtendimento[] $horariosAtendimento
  * @property Collection|Internamento[] $internamentos
- * @property Collection|Marcaco[] $marcacos
+ * @property Collection|Marcacao[] $marcacoes
  * @property Collection|Especialidade[] $especialidades
- * @property Collection|Prescrico[] $prescricos
+ * @property Collection|Prescricao[] $prescricoes
  *
  * @package App\Models
  */
@@ -43,9 +43,9 @@ class Medico extends Model
 		'numeroOrdemMedicos'
 	];
 
-	public function colaboradore()
+	public function colaborador()
 	{
-		return $this->belongsTo(Colaboradore::class, 'idColaborador');
+		return $this->belongsTo(Colaborador::class, 'idColaborador');
 	}
 
 	public function cirurgias()
@@ -69,9 +69,9 @@ class Medico extends Model
 		return $this->hasMany(Exame::class, 'idMedico');
 	}
 
-	public function horariosatendimentos()
+	public function horariosAtendimento()
 	{
-		return $this->hasMany(Horariosatendimento::class, 'idMedico');
+		return $this->hasMany(HorarioAtendimento::class, 'idMedico');
 	}
 
 	public function internamentos()
@@ -79,9 +79,9 @@ class Medico extends Model
 		return $this->hasMany(Internamento::class, 'idMedico');
 	}
 
-	public function marcacos()
+	public function marcacoes()
 	{
-		return $this->hasMany(Marcaco::class, 'idMedico');
+		return $this->hasMany(Marcacao::class, 'idMedico');
 	}
 
 	public function especialidades()
@@ -90,8 +90,8 @@ class Medico extends Model
 					->withPivot('id', 'dataInicio');
 	}
 
-	public function prescricos()
+	public function prescricoes()
 	{
-		return $this->hasMany(Prescrico::class, 'idMedico');
+		return $this->hasMany(Prescricao::class, 'idMedico');
 	}
 }

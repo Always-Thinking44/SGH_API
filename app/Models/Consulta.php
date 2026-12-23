@@ -27,15 +27,15 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $estado
  * @property float $valor
  * 
- * @property Episodiosurgencium|null $episodiosurgencium
+ * @property EpisodioUrgencia|null $episodioUrgencia
  * @property Especialidade $especialidade
- * @property Marcaco|null $marcaco
+ * @property Marcacao|null $marcacao
  * @property Medico $medico
  * @property Paciente $paciente
  * @property Collection|Diagnostico[] $diagnosticos
  * @property Collection|Exame[] $exames
- * @property Collection|Itensfactura[] $itensfacturas
- * @property Collection|Prescrico[] $prescricos
+ * @property Collection|ItemFactura[] $itensFactura
+ * @property Collection|Prescricao[] $prescricoes
  *
  * @package App\Models
  */
@@ -71,9 +71,9 @@ class Consulta extends Model
 		'valor'
 	];
 
-	public function episodiosurgencium()
+	public function episodioUrgencia()
 	{
-		return $this->belongsTo(Episodiosurgencium::class, 'idEpisodio');
+		return $this->belongsTo(EpisodioUrgencia::class, 'idEpisodio');
 	}
 
 	public function especialidade()
@@ -81,9 +81,9 @@ class Consulta extends Model
 		return $this->belongsTo(Especialidade::class, 'idEspecialidade');
 	}
 
-	public function marcaco()
+	public function marcacao()
 	{
-		return $this->belongsTo(Marcaco::class, 'idMarcacao');
+		return $this->belongsTo(Marcacao::class, 'idMarcacao');
 	}
 
 	public function medico()
@@ -106,13 +106,13 @@ class Consulta extends Model
 		return $this->hasMany(Exame::class, 'idConsulta');
 	}
 
-	public function itensfacturas()
+	public function itensFactura()
 	{
-		return $this->hasMany(Itensfactura::class, 'idConsulta');
+		return $this->hasMany(ItemFactura::class, 'idConsulta');
 	}
 
-	public function prescricos()
+	public function prescricoes()
 	{
-		return $this->hasMany(Prescrico::class, 'idConsulta');
+		return $this->hasMany(Prescricao::class, 'idConsulta');
 	}
 }

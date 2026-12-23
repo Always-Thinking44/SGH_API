@@ -9,7 +9,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Prescricaomedicamento
+ * Class PrescricaoMedicamento
  * 
  * @property int $id
  * @property int $idPrescricao
@@ -20,11 +20,11 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $quantidade
  * 
  * @property Medicamento $medicamento
- * @property Prescrico $prescrico
+ * @property Prescricao $prescricao
  *
  * @package App\Models
  */
-class Prescricaomedicamento extends Model
+class PrescricaoMedicamento extends Model
 {
 	protected $table = 'prescricaomedicamentos';
 	public $timestamps = false;
@@ -49,8 +49,8 @@ class Prescricaomedicamento extends Model
 		return $this->belongsTo(Medicamento::class, 'idMedicamento');
 	}
 
-	public function prescrico()
+	public function prescricao()
 	{
-		return $this->belongsTo(Prescrico::class, 'idPrescricao');
+		return $this->belongsTo(Prescricao::class, 'idPrescricao');
 	}
 }

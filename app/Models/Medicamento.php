@@ -22,10 +22,10 @@ use Illuminate\Database\Eloquent\Model;
  * @property bool $requerReceita
  * @property int $stockMinimo
  * 
- * @property Collection|Administracoesmedicamento[] $administracoesmedicamentos
- * @property Collection|Itensvenda[] $itensvendas
- * @property Collection|Movimentosstock[] $movimentosstocks
- * @property Collection|Prescricaomedicamento[] $prescricaomedicamentos
+ * @property Collection|AdministracaoMedicamento[] $administracoesMedicamento
+ * @property Collection|ItemVenda[] $itensVenda
+ * @property Collection|MovimentoStock[] $movimentosStock
+ * @property Collection|PrescricaoMedicamento[] $prescricaoMedicamentos
  *
  * @package App\Models
  */
@@ -51,23 +51,23 @@ class Medicamento extends Model
 		'stockMinimo'
 	];
 
-	public function administracoesmedicamentos()
+	public function administracoesMedicamento()
 	{
-		return $this->hasMany(Administracoesmedicamento::class, 'idMedicamento');
+		return $this->hasMany(AdministracaoMedicamento::class, 'idMedicamento');
 	}
 
-	public function itensvendas()
+	public function itensVenda()
 	{
-		return $this->hasMany(Itensvenda::class, 'idMedicamento');
+		return $this->hasMany(ItemVenda::class, 'idMedicamento');
 	}
 
-	public function movimentosstocks()
+	public function movimentosStock()
 	{
-		return $this->hasMany(Movimentosstock::class, 'idMedicamento');
+		return $this->hasMany(MovimentoStock::class, 'idMedicamento');
 	}
 
-	public function prescricaomedicamentos()
+	public function prescricaoMedicamentos()
 	{
-		return $this->hasMany(Prescricaomedicamento::class, 'idMedicamento');
+		return $this->hasMany(PrescricaoMedicamento::class, 'idMedicamento');
 	}
 }

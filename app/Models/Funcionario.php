@@ -16,7 +16,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $cargo
  * @property float $salario
  * 
- * @property Colaboradore $colaboradore
+ * @property Colaborador $colaborador
  *
  * @package App\Models
  */
@@ -36,8 +36,8 @@ class Funcionario extends Model
 		'salario'
 	];
 
-	public function colaboradore()
+	public function colaborador()
 	{
-		return $this->belongsTo(Colaboradore::class, 'idColaborador');
+		return $this->belongsTo(Colaborador::class, 'idColaborador');
 	}
 }

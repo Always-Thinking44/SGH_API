@@ -10,7 +10,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Triagen
+ * Class Triagem
  * 
  * @property int $id
  * @property int $idEpisodio
@@ -26,11 +26,11 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $observacoes
  * 
  * @property Enfermeiro $enfermeiro
- * @property Episodiosurgencium $episodiosurgencium
+ * @property EpisodioUrgencia $episodioUrgencia
  *
  * @package App\Models
  */
-class Triagen extends Model
+class Triagem extends Model
 {
 	protected $table = 'triagens';
 	public $timestamps = false;
@@ -65,8 +65,8 @@ class Triagen extends Model
 		return $this->belongsTo(Enfermeiro::class, 'idEnfermeiro');
 	}
 
-	public function episodiosurgencium()
+	public function episodioUrgencia()
 	{
-		return $this->belongsTo(Episodiosurgencium::class, 'idEpisodio');
+		return $this->belongsTo(EpisodioUrgencia::class, 'idEpisodio');
 	}
 }

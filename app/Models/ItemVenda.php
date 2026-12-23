@@ -9,7 +9,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Itensvenda
+ * Class ItemVenda
  * 
  * @property int $id
  * @property int $idVenda
@@ -22,7 +22,7 @@ use Illuminate\Database\Eloquent\Model;
  *
  * @package App\Models
  */
-class Itensvenda extends Model
+class ItemVenda extends Model
 {
 	protected $table = 'itensvenda';
 	public $timestamps = false;

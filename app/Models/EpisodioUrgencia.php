@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Episodiosurgencium
+ * Class EpisodioUrgencia
  * 
  * @property int $id
  * @property int $idPaciente
@@ -26,11 +26,11 @@ use Illuminate\Database\Eloquent\Model;
  * @property Collection|Consulta[] $consultas
  * @property Collection|Exame[] $exames
  * @property Collection|Internamento[] $internamentos
- * @property Collection|Triagen[] $triagens
+ * @property Collection|Triagem[] $triagens
  *
  * @package App\Models
  */
-class Episodiosurgencium extends Model
+class EpisodioUrgencia extends Model
 {
 	protected $table = 'episodiosurgencia';
 	public $timestamps = false;
@@ -73,6 +73,6 @@ class Episodiosurgencium extends Model
 
 	public function triagens()
 	{
-		return $this->hasMany(Triagen::class, 'idEpisodio');
+		return $this->hasMany(Triagem::class, 'idEpisodio');
 	}
 }

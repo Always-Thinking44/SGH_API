@@ -9,7 +9,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Parametrosresultado
+ * Class ParametroResultado
  * 
  * @property int $id
  * @property int $idResultado
@@ -19,11 +19,11 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $valorReferencia
  * @property string $indicador
  * 
- * @property Resultadosexame $resultadosexame
+ * @property ResultadoExame $resultadoExame
  *
  * @package App\Models
  */
-class Parametrosresultado extends Model
+class ParametroResultado extends Model
 {
 	protected $table = 'parametrosresultado';
 	public $timestamps = false;
@@ -41,8 +41,8 @@ class Parametrosresultado extends Model
 		'indicador'
 	];
 
-	public function resultadosexame()
+	public function resultadoExame()
 	{
-		return $this->belongsTo(Resultadosexame::class, 'idResultado');
+		return $this->belongsTo(ResultadoExame::class, 'idResultado');
 	}
 }

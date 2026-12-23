@@ -9,31 +9,31 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Cirurgiamedico
+ * Class CirurgiaEnfermeiro
  * 
  * @property int $id
  * @property int $idCirurgia
- * @property int $idMedico
+ * @property int $idEnfermeiro
  * @property string $funcao
  * 
  * @property Cirurgia $cirurgia
- * @property Medico $medico
+ * @property Enfermeiro $enfermeiro
  *
  * @package App\Models
  */
-class Cirurgiamedico extends Model
+class CirurgiaEnfermeiro extends Model
 {
-	protected $table = 'cirurgiamedicos';
+	protected $table = 'cirurgiaenfermeiros';
 	public $timestamps = false;
 
 	protected $casts = [
 		'idCirurgia' => 'int',
-		'idMedico' => 'int'
+		'idEnfermeiro' => 'int'
 	];
 
 	protected $fillable = [
 		'idCirurgia',
-		'idMedico',
+		'idEnfermeiro',
 		'funcao'
 	];
 
@@ -42,8 +42,8 @@ class Cirurgiamedico extends Model
 		return $this->belongsTo(Cirurgia::class, 'idCirurgia');
 	}
 
-	public function medico()
+	public function enfermeiro()
 	{
-		return $this->belongsTo(Medico::class, 'idMedico');
+		return $this->belongsTo(Enfermeiro::class, 'idEnfermeiro');
 	}
 }

@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Resultadosexame
+ * Class ResultadoExame
  * 
  * @property int $id
  * @property int $idExame
@@ -21,13 +21,13 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $observacoes
  * @property string|null $ficheiroResultado
  * 
- * @property Colaboradore $colaboradore
+ * @property Colaborador $colaborador
  * @property Exame $exame
- * @property Collection|Parametrosresultado[] $parametrosresultados
+ * @property Collection|ParametroResultado[] $parametrosResultado
  *
  * @package App\Models
  */
-class Resultadosexame extends Model
+class ResultadoExame extends Model
 {
 	protected $table = 'resultadosexame';
 	public $timestamps = false;
@@ -47,9 +47,9 @@ class Resultadosexame extends Model
 		'ficheiroResultado'
 	];
 
-	public function colaboradore()
+	public function colaborador()
 	{
-		return $this->belongsTo(Colaboradore::class, 'idColaborador');
+		return $this->belongsTo(Colaborador::class, 'idColaborador');
 	}
 
 	public function exame()
@@ -57,8 +57,8 @@ class Resultadosexame extends Model
 		return $this->belongsTo(Exame::class, 'idExame');
 	}
 
-	public function parametrosresultados()
+	public function parametrosResultado()
 	{
-		return $this->hasMany(Parametrosresultado::class, 'idResultado');
+		return $this->hasMany(ParametroResultado::class, 'idResultado');
 	}
 }

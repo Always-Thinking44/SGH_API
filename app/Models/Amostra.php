@@ -19,7 +19,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property Carbon $dataHoraColheita
  * @property string $estado
  * 
- * @property Colaboradore $colaboradore
+ * @property Colaborador $colaborador
  * @property Exame $exame
  *
  * @package App\Models
@@ -43,9 +43,9 @@ class Amostra extends Model
 		'estado'
 	];
 
-	public function colaboradore()
+	public function colaborador()
 	{
-		return $this->belongsTo(Colaboradore::class, 'idColaborador');
+		return $this->belongsTo(Colaborador::class, 'idColaborador');
 	}
 
 	public function exame()

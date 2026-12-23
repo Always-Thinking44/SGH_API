@@ -18,10 +18,10 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $localizacao
  * @property string|null $telefone
  * 
- * @property Collection|Colaboradore[] $colaboradores
+ * @property Collection|Colaborador[] $colaboradores
  * @property Collection|Escala[] $escalas
  * @property Collection|Quarto[] $quartos
- * @property Collection|Salascirurgium[] $salascirurgia
+ * @property Collection|SalaCirurgia[] $salasCirurgia
  *
  * @package App\Models
  */
@@ -39,7 +39,7 @@ class Departamento extends Model
 
 	public function colaboradores()
 	{
-		return $this->hasMany(Colaboradore::class, 'idDepartamento');
+		return $this->hasMany(Colaborador::class, 'idDepartamento');
 	}
 
 	public function escalas()
@@ -52,8 +52,8 @@ class Departamento extends Model
 		return $this->hasMany(Quarto::class, 'idDepartamento');
 	}
 
-	public function salascirurgia()
+	public function salasCirurgia()
 	{
-		return $this->hasMany(Salascirurgium::class, 'idDepartamento');
+		return $this->hasMany(SalaCirurgia::class, 'idDepartamento');
 	}
 }

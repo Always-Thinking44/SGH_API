@@ -17,7 +17,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $descricao
  * 
  * @property Collection|Consulta[] $consultas
- * @property Collection|Marcaco[] $marcacos
+ * @property Collection|Marcacao[] $marcacoes
  * @property Collection|Medico[] $medicos
  *
  * @package App\Models
@@ -37,9 +37,9 @@ class Especialidade extends Model
 		return $this->hasMany(Consulta::class, 'idEspecialidade');
 	}
 
-	public function marcacos()
+	public function marcacoes()
 	{
-		return $this->hasMany(Marcaco::class, 'idEspecialidade');
+		return $this->hasMany(Marcacao::class, 'idEspecialidade');
 	}
 
 	public function medicos()

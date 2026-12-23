@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Administracoesmedicamento
+ * Class AdministracaoMedicamento
  * 
  * @property int $id
  * @property int $idPaciente
@@ -28,11 +28,11 @@ use Illuminate\Database\Eloquent\Model;
  * @property Internamento $internamento
  * @property Medicamento $medicamento
  * @property Paciente $paciente
- * @property Collection|Movimentosstock[] $movimentosstocks
+ * @property Collection|MovimentoStock[] $movimentosStock
  *
  * @package App\Models
  */
-class Administracoesmedicamento extends Model
+class AdministracaoMedicamento extends Model
 {
 	protected $table = 'administracoesmedicamento';
 	public $timestamps = false;
@@ -78,8 +78,8 @@ class Administracoesmedicamento extends Model
 		return $this->belongsTo(Paciente::class, 'idPaciente');
 	}
 
-	public function movimentosstocks()
+	public function movimentosStock()
 	{
-		return $this->hasMany(Movimentosstock::class, 'idAdministracao');
+		return $this->hasMany(MovimentoStock::class, 'idAdministracao');
 	}
 }

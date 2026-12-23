@@ -27,10 +27,10 @@ use Illuminate\Database\Eloquent\Model;
  * 
  * @property Internamento|null $internamento
  * @property Paciente $paciente
- * @property Salascirurgium $salascirurgium
+ * @property SalaCirurgia $salaCirurgia
  * @property Collection|Enfermeiro[] $enfermeiros
  * @property Collection|Medico[] $medicos
- * @property Collection|Itensfactura[] $itensfacturas
+ * @property Collection|ItemFactura[] $itensFactura
  *
  * @package App\Models
  */
@@ -72,9 +72,9 @@ class Cirurgia extends Model
 		return $this->belongsTo(Paciente::class, 'idPaciente');
 	}
 
-	public function salascirurgium()
+	public function salaCirurgia()
 	{
-		return $this->belongsTo(Salascirurgium::class, 'idSala');
+		return $this->belongsTo(SalaCirurgia::class, 'idSala');
 	}
 
 	public function enfermeiros()
@@ -89,8 +89,8 @@ class Cirurgia extends Model
 					->withPivot('id', 'funcao');
 	}
 
-	public function itensfacturas()
+	public function itensFactura()
 	{
-		return $this->hasMany(Itensfactura::class, 'idCirurgia');
+		return $this->hasMany(ItemFactura::class, 'idCirurgia');
 	}
 }

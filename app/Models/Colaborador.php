@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Colaboradore
+ * Class Colaborador
  * 
  * @property int $id
  * @property int $idDepartamento
@@ -32,14 +32,14 @@ use Illuminate\Database\Eloquent\Model;
  * @property Collection|Escala[] $escalas
  * @property Funcionario|null $funcionario
  * @property Medico|null $medico
- * @property Collection|Movimentosstock[] $movimentosstocks
- * @property Collection|Resultadosexame[] $resultadosexames
- * @property Utilizadore|null $utilizadore
+ * @property Collection|MovimentoStock[] $movimentosStock
+ * @property Collection|ResultadoExame[] $resultadosExame
+ * @property Utilizador|null $utilizador
  * @property Collection|Venda[] $vendas
  *
  * @package App\Models
  */
-class Colaboradore extends Model
+class Colaborador extends Model
 {
 	protected $table = 'colaboradores';
 	public $timestamps = false;
@@ -98,19 +98,19 @@ class Colaboradore extends Model
 		return $this->hasOne(Medico::class, 'idColaborador');
 	}
 
-	public function movimentosstocks()
+	public function movimentosStock()
 	{
-		return $this->hasMany(Movimentosstock::class, 'idColaborador');
+		return $this->hasMany(MovimentoStock::class, 'idColaborador');
 	}
 
-	public function resultadosexames()
+	public function resultadosExame()
 	{
-		return $this->hasMany(Resultadosexame::class, 'idColaborador');
+		return $this->hasMany(ResultadoExame::class, 'idColaborador');
 	}
 
-	public function utilizadore()
+	public function utilizador()
 	{
-		return $this->hasOne(Utilizadore::class, 'idColaborador');
+		return $this->hasOne(Utilizador::class, 'idColaborador');
 	}
 
 	public function vendas()

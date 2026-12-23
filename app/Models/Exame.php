@@ -28,14 +28,14 @@ use Illuminate\Database\Eloquent\Model;
  * @property float $valor
  * 
  * @property Consulta|null $consulta
- * @property Episodiosurgencium|null $episodiosurgencium
+ * @property EpisodioUrgencia|null $episodioUrgencia
  * @property Internamento|null $internamento
  * @property Medico $medico
  * @property Paciente $paciente
- * @property Tiposexame $tiposexame
+ * @property TipoExame $tipoExame
  * @property Collection|Amostra[] $amostras
- * @property Collection|Itensfactura[] $itensfacturas
- * @property Resultadosexame|null $resultadosexame
+ * @property Collection|ItemFactura[] $itensFactura
+ * @property ResultadoExame|null $resultadoExame
  *
  * @package App\Models
  */
@@ -76,9 +76,9 @@ class Exame extends Model
 		return $this->belongsTo(Consulta::class, 'idConsulta');
 	}
 
-	public function episodiosurgencium()
+	public function episodioUrgencia()
 	{
-		return $this->belongsTo(Episodiosurgencium::class, 'idEpisodio');
+		return $this->belongsTo(EpisodioUrgencia::class, 'idEpisodio');
 	}
 
 	public function internamento()
@@ -96,9 +96,9 @@ class Exame extends Model
 		return $this->belongsTo(Paciente::class, 'idPaciente');
 	}
 
-	public function tiposexame()
+	public function tipoExame()
 	{
-		return $this->belongsTo(Tiposexame::class, 'idTipoExame');
+		return $this->belongsTo(TipoExame::class, 'idTipoExame');
 	}
 
 	public function amostras()
@@ -106,13 +106,13 @@ class Exame extends Model
 		return $this->hasMany(Amostra::class, 'idExame');
 	}
 
-	public function itensfacturas()
+	public function itensFactura()
 	{
-		return $this->hasMany(Itensfactura::class, 'idExame');
+		return $this->hasMany(ItemFactura::class, 'idExame');
 	}
 
-	public function resultadosexame()
+	public function resultadoExame()
 	{
-		return $this->hasOne(Resultadosexame::class, 'idExame');
+		return $this->hasOne(ResultadoExame::class, 'idExame');
 	}
 }

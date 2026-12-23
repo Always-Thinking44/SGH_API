@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Prescrico
+ * Class Prescricao
  * 
  * @property int $id
  * @property int $idPaciente
@@ -25,12 +25,12 @@ use Illuminate\Database\Eloquent\Model;
  * @property Internamento|null $internamento
  * @property Medico $medico
  * @property Paciente $paciente
- * @property Collection|Prescricaomedicamento[] $prescricaomedicamentos
+ * @property Collection|PrescricaoMedicamento[] $prescricaoMedicamentos
  * @property Collection|Venda[] $vendas
  *
  * @package App\Models
  */
-class Prescrico extends Model
+class Prescricao extends Model
 {
 	protected $table = 'prescricoes';
 	public $timestamps = false;
@@ -72,9 +72,9 @@ class Prescrico extends Model
 		return $this->belongsTo(Paciente::class, 'idPaciente');
 	}
 
-	public function prescricaomedicamentos()
+	public function prescricaoMedicamentos()
 	{
-		return $this->hasMany(Prescricaomedicamento::class, 'idPrescricao');
+		return $this->hasMany(PrescricaoMedicamento::class, 'idPrescricao');
 	}
 
 	public function vendas()

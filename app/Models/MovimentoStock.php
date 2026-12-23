@@ -10,7 +10,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Movimentosstock
+ * Class MovimentoStock
  * 
  * @property int $id
  * @property int $idMedicamento
@@ -25,15 +25,15 @@ use Illuminate\Database\Eloquent\Model;
  * @property Carbon|null $dataValidade
  * @property string|null $observacoes
  * 
- * @property Administracoesmedicamento|null $administracoesmedicamento
- * @property Colaboradore $colaboradore
- * @property Fornecedore|null $fornecedore
+ * @property AdministracaoMedicamento|null $administracaoMedicamento
+ * @property Colaborador $colaborador
+ * @property Fornecedor|null $fornecedor
  * @property Medicamento $medicamento
  * @property Venda|null $venda
  *
  * @package App\Models
  */
-class Movimentosstock extends Model
+class MovimentoStock extends Model
 {
 	protected $table = 'movimentosstock';
 	public $timestamps = false;
@@ -63,19 +63,19 @@ class Movimentosstock extends Model
 		'observacoes'
 	];
 
-	public function administracoesmedicamento()
+	public function administracaoMedicamento()
 	{
-		return $this->belongsTo(Administracoesmedicamento::class, 'idAdministracao');
+		return $this->belongsTo(AdministracaoMedicamento::class, 'idAdministracao');
 	}
 
-	public function colaboradore()
+	public function colaborador()
 	{
-		return $this->belongsTo(Colaboradore::class, 'idColaborador');
+		return $this->belongsTo(Colaborador::class, 'idColaborador');
 	}
 
-	public function fornecedore()
+	public function fornecedor()
 	{
-		return $this->belongsTo(Fornecedore::class, 'idFornecedor');
+		return $this->belongsTo(Fornecedor::class, 'idFornecedor');
 	}
 
 	public function medicamento()

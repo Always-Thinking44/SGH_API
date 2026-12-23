@@ -23,12 +23,12 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $metodoPagamento
  * @property string $estado
  * 
- * @property Colaboradore $colaboradore
+ * @property Colaborador $colaborador
  * @property Paciente|null $paciente
- * @property Prescrico|null $prescrico
- * @property Collection|Itensfactura[] $itensfacturas
- * @property Collection|Itensvenda[] $itensvendas
- * @property Collection|Movimentosstock[] $movimentosstocks
+ * @property Prescricao|null $prescricao
+ * @property Collection|ItemFactura[] $itensFactura
+ * @property Collection|ItemVenda[] $itensVenda
+ * @property Collection|MovimentoStock[] $movimentosStock
  *
  * @package App\Models
  */
@@ -56,9 +56,9 @@ class Venda extends Model
 		'estado'
 	];
 
-	public function colaboradore()
+	public function colaborador()
 	{
-		return $this->belongsTo(Colaboradore::class, 'idColaborador');
+		return $this->belongsTo(Colaborador::class, 'idColaborador');
 	}
 
 	public function paciente()
@@ -66,23 +66,23 @@ class Venda extends Model
 		return $this->belongsTo(Paciente::class, 'idPaciente');
 	}
 
-	public function prescrico()
+	public function prescricao()
 	{
-		return $this->belongsTo(Prescrico::class, 'idPrescricao');
+		return $this->belongsTo(Prescricao::class, 'idPrescricao');
 	}
 
-	public function itensfacturas()
+	public function itensFactura()
 	{
-		return $this->hasMany(Itensfactura::class, 'idVenda');
+		return $this->hasMany(ItemFactura::class, 'idVenda');
 	}
 
-	public function itensvendas()
+	public function itensVenda()
 	{
-		return $this->hasMany(Itensvenda::class, 'idVenda');
+		return $this->hasMany(ItemVenda::class, 'idVenda');
 	}
 
-	public function movimentosstocks()
+	public function movimentosStock()
 	{
-		return $this->hasMany(Movimentosstock::class, 'idVenda');
+		return $this->hasMany(MovimentoStock::class, 'idVenda');
 	}
 }

@@ -10,7 +10,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Marcaco
+ * Class Marcacao
  * 
  * @property int $id
  * @property int $idPaciente
@@ -27,12 +27,12 @@ use Illuminate\Database\Eloquent\Model;
  * @property Especialidade $especialidade
  * @property Medico $medico
  * @property Paciente $paciente
- * @property Utilizadore|null $utilizadore
+ * @property Utilizador|null $utilizador
  * @property Consulta|null $consulta
  *
  * @package App\Models
  */
-class Marcaco extends Model
+class Marcacao extends Model
 {
 	protected $table = 'marcacoes';
 	public $timestamps = false;
@@ -76,9 +76,9 @@ class Marcaco extends Model
 		return $this->belongsTo(Paciente::class, 'idPaciente');
 	}
 
-	public function utilizadore()
+	public function utilizador()
 	{
-		return $this->belongsTo(Utilizadore::class, 'idUtilizador');
+		return $this->belongsTo(Utilizador::class, 'idUtilizador');
 	}
 
 	public function consulta()

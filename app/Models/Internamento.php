@@ -25,16 +25,16 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $observacoes
  * @property string $estado
  * 
- * @property Episodiosurgencium|null $episodiosurgencium
+ * @property EpisodioUrgencia|null $episodioUrgencia
  * @property Leito $leito
  * @property Medico $medico
  * @property Paciente $paciente
- * @property Collection|Administracoesmedicamento[] $administracoesmedicamentos
+ * @property Collection|AdministracaoMedicamento[] $administracoesMedicamento
  * @property Collection|Cirurgia[] $cirurgias
  * @property Collection|Diagnostico[] $diagnosticos
  * @property Collection|Exame[] $exames
- * @property Collection|Itensfactura[] $itensfacturas
- * @property Collection|Prescrico[] $prescricos
+ * @property Collection|ItemFactura[] $itensFactura
+ * @property Collection|Prescricao[] $prescricoes
  *
  * @package App\Models
  */
@@ -65,9 +65,9 @@ class Internamento extends Model
 		'estado'
 	];
 
-	public function episodiosurgencium()
+	public function episodioUrgencia()
 	{
-		return $this->belongsTo(Episodiosurgencium::class, 'idEpisodio');
+		return $this->belongsTo(EpisodioUrgencia::class, 'idEpisodio');
 	}
 
 	public function leito()
@@ -85,9 +85,9 @@ class Internamento extends Model
 		return $this->belongsTo(Paciente::class, 'idPaciente');
 	}
 
-	public function administracoesmedicamentos()
+	public function administracoesMedicamento()
 	{
-		return $this->hasMany(Administracoesmedicamento::class, 'idInternamento');
+		return $this->hasMany(AdministracaoMedicamento::class, 'idInternamento');
 	}
 
 	public function cirurgias()
@@ -105,13 +105,13 @@ class Internamento extends Model
 		return $this->hasMany(Exame::class, 'idInternamento');
 	}
 
-	public function itensfacturas()
+	public function itensFactura()
 	{
-		return $this->hasMany(Itensfactura::class, 'idInternamento');
+		return $this->hasMany(ItemFactura::class, 'idInternamento');
 	}
 
-	public function prescricos()
+	public function prescricoes()
 	{
-		return $this->hasMany(Prescrico::class, 'idInternamento');
+		return $this->hasMany(Prescricao::class, 'idInternamento');
 	}
 }

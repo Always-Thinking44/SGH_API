@@ -20,7 +20,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property string $tipo
  * @property string $estado
  * 
- * @property Colaboradore $colaboradore
+ * @property Colaborador $colaborador
  * @property Departamento $departamento
  * @property Turno $turno
  *
@@ -47,9 +47,9 @@ class Escala extends Model
 		'estado'
 	];
 
-	public function colaboradore()
+	public function colaborador()
 	{
-		return $this->belongsTo(Colaboradore::class, 'idColaborador');
+		return $this->belongsTo(Colaborador::class, 'idColaborador');
 	}
 
 	public function departamento()

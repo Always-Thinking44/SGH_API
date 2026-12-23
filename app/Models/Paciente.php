@@ -26,18 +26,18 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $alergias
  * @property string|null $estadoCivil
  * 
- * @property Collection|Administracoesmedicamento[] $administracoesmedicamentos
+ * @property Collection|AdministracaoMedicamento[] $administracoesMedicamento
  * @property Collection|Cirurgia[] $cirurgias
  * @property Collection|Consulta[] $consultas
  * @property Collection|Diagnostico[] $diagnosticos
- * @property Collection|Episodiosurgencium[] $episodiosurgencia
+ * @property Collection|EpisodioUrgencia[] $episodiosUrgencia
  * @property Collection|Exame[] $exames
  * @property Collection|Factura[] $facturas
  * @property Collection|Internamento[] $internamentos
- * @property Collection|Marcaco[] $marcacos
+ * @property Collection|Marcacao[] $marcacoes
  * @property Collection|Seguro[] $seguros
- * @property Collection|Prescrico[] $prescricos
- * @property Utilizadore|null $utilizadore
+ * @property Collection|Prescricao[] $prescricoes
+ * @property Utilizador|null $utilizador
  * @property Collection|Venda[] $vendas
  *
  * @package App\Models
@@ -66,9 +66,9 @@ class Paciente extends Model
 		'estadoCivil'
 	];
 
-	public function administracoesmedicamentos()
+	public function administracoesMedicamento()
 	{
-		return $this->hasMany(Administracoesmedicamento::class, 'idPaciente');
+		return $this->hasMany(AdministracaoMedicamento::class, 'idPaciente');
 	}
 
 	public function cirurgias()
@@ -86,9 +86,9 @@ class Paciente extends Model
 		return $this->hasMany(Diagnostico::class, 'idPaciente');
 	}
 
-	public function episodiosurgencia()
+	public function episodiosUrgencia()
 	{
-		return $this->hasMany(Episodiosurgencium::class, 'idPaciente');
+		return $this->hasMany(EpisodioUrgencia::class, 'idPaciente');
 	}
 
 	public function exames()
@@ -106,9 +106,9 @@ class Paciente extends Model
 		return $this->hasMany(Internamento::class, 'idPaciente');
 	}
 
-	public function marcacos()
+	public function marcacoes()
 	{
-		return $this->hasMany(Marcaco::class, 'idPaciente');
+		return $this->hasMany(Marcacao::class, 'idPaciente');
 	}
 
 	public function seguros()
@@ -117,14 +117,14 @@ class Paciente extends Model
 					->withPivot('id', 'numeroApolice', 'validade', 'titularidade');
 	}
 
-	public function prescricos()
+	public function prescricoes()
 	{
-		return $this->hasMany(Prescrico::class, 'idPaciente');
+		return $this->hasMany(Prescricao::class, 'idPaciente');
 	}
 
-	public function utilizadore()
+	public function utilizador()
 	{
-		return $this->hasOne(Utilizadore::class, 'idPaciente');
+		return $this->hasOne(Utilizador::class, 'idPaciente');
 	}
 
 	public function vendas()

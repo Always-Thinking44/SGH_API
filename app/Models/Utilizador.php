@@ -11,7 +11,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Utilizadore
+ * Class Utilizador
  * 
  * @property int $id
  * @property int|null $idColaborador
@@ -23,14 +23,14 @@ use Illuminate\Database\Eloquent\Model;
  * @property Carbon $dataCriacao
  * @property Carbon|null $ultimoAcesso
  * 
- * @property Colaboradore|null $colaboradore
+ * @property Colaborador|null $colaborador
  * @property Paciente|null $paciente
- * @property Perfi $perfi
- * @property Collection|Marcaco[] $marcacos
+ * @property Perfil $perfil
+ * @property Collection|Marcacao[] $marcacoes
  *
  * @package App\Models
  */
-class Utilizadore extends Model
+class Utilizador extends Model
 {
 	protected $table = 'utilizadores';
 	public $timestamps = false;
@@ -54,9 +54,9 @@ class Utilizadore extends Model
 		'ultimoAcesso'
 	];
 
-	public function colaboradore()
+	public function colaborador()
 	{
-		return $this->belongsTo(Colaboradore::class, 'idColaborador');
+		return $this->belongsTo(Colaborador::class, 'idColaborador');
 	}
 
 	public function paciente()
@@ -64,13 +64,13 @@ class Utilizadore extends Model
 		return $this->belongsTo(Paciente::class, 'idPaciente');
 	}
 
-	public function perfi()
+	public function perfil()
 	{
-		return $this->belongsTo(Perfi::class, 'idPerfil');
+		return $this->belongsTo(Perfil::class, 'idPerfil');
 	}
 
-	public function marcacos()
+	public function marcacoes()
 	{
-		return $this->hasMany(Marcaco::class, 'idUtilizador');
+		return $this->hasMany(Marcacao::class, 'idUtilizador');
 	}
 }

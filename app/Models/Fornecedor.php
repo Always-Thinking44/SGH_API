@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Fornecedore
+ * Class Fornecedor
  * 
  * @property int $id
  * @property string $nome
@@ -19,11 +19,11 @@ use Illuminate\Database\Eloquent\Model;
  * @property string|null $email
  * @property string|null $morada
  * 
- * @property Collection|Movimentosstock[] $movimentosstocks
+ * @property Collection|MovimentoStock[] $movimentosStock
  *
  * @package App\Models
  */
-class Fornecedore extends Model
+class Fornecedor extends Model
 {
 	protected $table = 'fornecedores';
 	public $timestamps = false;
@@ -36,8 +36,8 @@ class Fornecedore extends Model
 		'morada'
 	];
 
-	public function movimentosstocks()
+	public function movimentosStock()
 	{
-		return $this->hasMany(Movimentosstock::class, 'idFornecedor');
+		return $this->hasMany(MovimentoStock::class, 'idFornecedor');
 	}
 }

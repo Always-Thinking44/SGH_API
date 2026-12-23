@@ -9,18 +9,18 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Perfilpermisso
+ * Class PerfilPermissao
  * 
  * @property int $id
  * @property int $idPerfil
  * @property int $idPermissao
  * 
- * @property Perfi $perfi
- * @property Permisso $permisso
+ * @property Perfil $perfil
+ * @property Permissao $permissao
  *
  * @package App\Models
  */
-class Perfilpermisso extends Model
+class PerfilPermissao extends Model
 {
 	protected $table = 'perfilpermissoes';
 	public $timestamps = false;
@@ -35,13 +35,13 @@ class Perfilpermisso extends Model
 		'idPermissao'
 	];
 
-	public function perfi()
+	public function perfil()
 	{
-		return $this->belongsTo(Perfi::class, 'idPerfil');
+		return $this->belongsTo(Perfil::class, 'idPerfil');
 	}
 
-	public function permisso()
+	public function permissao()
 	{
-		return $this->belongsTo(Permisso::class, 'idPermissao');
+		return $this->belongsTo(Permissao::class, 'idPermissao');
 	}
 }

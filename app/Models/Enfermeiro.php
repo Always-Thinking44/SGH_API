@@ -16,10 +16,10 @@ use Illuminate\Database\Eloquent\Model;
  * @property int $idColaborador
  * @property string $numeroOrdemEnfermagem
  * 
- * @property Colaboradore $colaboradore
- * @property Collection|Administracoesmedicamento[] $administracoesmedicamentos
+ * @property Colaborador $colaborador
+ * @property Collection|AdministracaoMedicamento[] $administracoesMedicamento
  * @property Collection|Cirurgia[] $cirurgias
- * @property Collection|Triagen[] $triagens
+ * @property Collection|Triagem[] $triagens
  *
  * @package App\Models
  */
@@ -37,14 +37,14 @@ class Enfermeiro extends Model
 		'numeroOrdemEnfermagem'
 	];
 
-	public function colaboradore()
+	public function colaborador()
 	{
-		return $this->belongsTo(Colaboradore::class, 'idColaborador');
+		return $this->belongsTo(Colaborador::class, 'idColaborador');
 	}
 
-	public function administracoesmedicamentos()
+	public function administracoesMedicamento()
 	{
-		return $this->hasMany(Administracoesmedicamento::class, 'idEnfermeiro');
+		return $this->hasMany(AdministracaoMedicamento::class, 'idEnfermeiro');
 	}
 
 	public function cirurgias()
@@ -55,6 +55,6 @@ class Enfermeiro extends Model
 
 	public function triagens()
 	{
-		return $this->hasMany(Triagen::class, 'idEnfermeiro');
+		return $this->hasMany(Triagem::class, 'idEnfermeiro');
 	}
 }

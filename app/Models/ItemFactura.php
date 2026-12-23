@@ -9,7 +9,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Itensfactura
+ * Class ItemFactura
  * 
  * @property int $id
  * @property int $idFactura
@@ -31,7 +31,7 @@ use Illuminate\Database\Eloquent\Model;
  *
  * @package App\Models
  */
-class Itensfactura extends Model
+class ItemFactura extends Model
 {
 	protected $table = 'itensfactura';
 	public $timestamps = false;

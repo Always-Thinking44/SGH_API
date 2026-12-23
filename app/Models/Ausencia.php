@@ -19,7 +19,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property Carbon $dataFim
  * @property string|null $observacoes
  * 
- * @property Colaboradore $colaboradore
+ * @property Colaborador $colaborador
  *
  * @package App\Models
  */
@@ -42,8 +42,8 @@ class Ausencia extends Model
 		'observacoes'
 	];
 
-	public function colaboradore()
+	public function colaborador()
 	{
-		return $this->belongsTo(Colaboradore::class, 'idColaborador');
+		return $this->belongsTo(Colaborador::class, 'idColaborador');
 	}
 }

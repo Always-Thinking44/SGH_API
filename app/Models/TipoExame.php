@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Tiposexame
+ * Class TipoExame
  * 
  * @property int $id
  * @property string $nome
@@ -24,7 +24,7 @@ use Illuminate\Database\Eloquent\Model;
  *
  * @package App\Models
  */
-class Tiposexame extends Model
+class TipoExame extends Model
 {
 	protected $table = 'tiposexame';
 	public $timestamps = false;

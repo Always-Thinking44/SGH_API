@@ -10,7 +10,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Class Horariosatendimento
+ * Class HorarioAtendimento
  * 
  * @property int $id
  * @property int $idMedico
@@ -23,7 +23,7 @@ use Illuminate\Database\Eloquent\Model;
  *
  * @package App\Models
  */
-class Horariosatendimento extends Model
+class HorarioAtendimento extends Model
 {
 	protected $table = 'horariosatendimento';
 	public $timestamps = false;

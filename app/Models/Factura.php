@@ -24,7 +24,7 @@ use Illuminate\Database\Eloquent\Model;
  * 
  * @property Paciente $paciente
  * @property Seguro|null $seguro
- * @property Collection|Itensfactura[] $itensfacturas
+ * @property Collection|ItemFactura[] $itensFactura
  * @property Collection|Pagamento[] $pagamentos
  *
  * @package App\Models
@@ -62,9 +62,9 @@ class Factura extends Model
 		return $this->belongsTo(Seguro::class, 'idSeguro');
 	}
 
-	public function itensfacturas()
+	public function itensFactura()
 	{
-		return $this->hasMany(Itensfactura::class, 'idFactura');
+		return $this->hasMany(ItemFactura::class, 'idFactura');
 	}
 
 	public function pagamentos()
