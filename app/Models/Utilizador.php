@@ -8,7 +8,8 @@ namespace App\Models;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Collection;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Laravel\Sanctum\HasApiTokens;
 
 /**
  * Class Utilizador
@@ -30,10 +31,16 @@ use Illuminate\Database\Eloquent\Model;
  *
  * @package App\Models
  */
-class Utilizador extends Model
+class Utilizador extends Authenticatable
 {
+	use HasApiTokens;
+
 	protected $table = 'utilizadores';
 	public $timestamps = false;
+
+	protected $hidden = [
+		'senhaHash',
+	];
 
 	protected $casts = [
 		'idColaborador' => 'int',
@@ -53,6 +60,11 @@ class Utilizador extends Model
 		'dataCriacao',
 		'ultimoAcesso'
 	];
+
+	public function getAuthPassword()
+	{
+		return $this->senhaHash;
+	}
 
 	public function colaborador()
 	{
